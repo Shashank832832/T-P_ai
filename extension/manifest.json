@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Study Agent Activity Collector",
+  "version": "0.8.0",
+  "description": "Consent-based browser activity and page-context collector for Study Agent.",
+  "permissions": ["history", "tabs", "storage", "alarms"],
+  "host_permissions": ["http://localhost:4000/*"],
+  "background": {"service_worker": "background.js", "type": "module"},
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {"default_title": "Study Agent"}
+}
